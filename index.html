@@ -1,28 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233b82f6'/%3E%3Ctext x='50%' y='50%' text-anchor='middle' dy='.35em' font-size='32' fill='white' font-family='Arial, sans-serif'%3EP%3C/text%3E%3C/svg%3E" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Elmehdi Elkabia — Software Engineer</title>
+    <meta name="description" content="Elmehdi Elkabia — software engineer and full-stack developer at 1337 Coding School. Systems programming in C/C++, networking, DevOps and full-stack web. Available for a PFE internship." />
+    <meta name="author" content="Elmehdi Elkabia" />
+    <meta name="theme-color" content="#0a0c11" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Elmehdi Elkabia — Software Engineer" />
+    <meta property="og:description" content="From syscall to shipped product: systems programming, networking, DevOps and full-stack web. Available for a PFE internship." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Elmehdi Elkabia — Software Engineer" />
+    <meta name="twitter:description" content="From syscall to shipped product. Available for a PFE internship." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a0c11'/%3E%3Cpath d='M14 18h16M14 32h12M14 46h16M14 18v28M36 18h16M36 32h12M36 46h16M36 18v28' stroke='%23eef0f4' stroke-width='4' fill='none'/%3E%3Crect x='46' y='42' width='8' height='8' fill='%23ff6a1a'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=VT323&family=Architects+Daughter&display=swap" />
     <script>
-      // Apply theme immediately to prevent flash
-      (function() {
-        const getCookie = function(name) {
-          const nameEQ = name + "=";
-          const ca = document.cookie.split(';');
-          for (let i = 0; i < ca.length; i++) {
-            let c = ca[i];
-            while (c.charAt(0) === ' ') c = c.substring(1, c.length);
-            if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
-          }
-          return null;
-        };
-        
-        const savedTheme = getCookie('theme-preference');
-        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          document.documentElement.classList.add('dark');
-        }
+      // Apply the saved theme before first paint (same cookie as before; dark is the default).
+      (function () {
+        var m = document.cookie.match(/(?:^|;\s*)theme-preference=([^;]*)/);
+        if (m && m[1] === 'light') document.documentElement.classList.remove('dark');
       })();
     </script>
   </head>

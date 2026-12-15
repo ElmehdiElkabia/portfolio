@@ -2,224 +2,201 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/*
+  Design tokens. Two themes, one grid, one signal colour.
+  - Dark (default): "keynote stage" — near-black, cool neutrals, hairline grid.
+  - Light: "Swiss paper" — warm paper, black ink, same signal colour.
+  Colours are HSL channels so Tailwind can add alpha (hsl(var(--x) / .5)).
 */
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
+    /* Light — Swiss paper */
+    --background: 45 22% 93%;
+    --foreground: 0 0% 8%;
+    --surface-1: 45 20% 96%;
+    --surface-2: 0 0% 100%;
+    --surface-3: 45 14% 88%;
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
+    --card-foreground: 0 0% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
+    --popover-foreground: 0 0% 8%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 45 22% 96%;
+    --secondary: 45 14% 88%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 45 14% 88%;
+    --muted-foreground: 0 0% 30%;
+    --accent: 45 14% 86%;
+    --accent-foreground: 0 0% 8%;
+    --destructive: 0 75% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 8% 76%;
+    --input: 40 8% 76%;
+    --ring: 18 92% 38%;
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --signal: 21 100% 55%;          /* #FF6A1A — fills, with ink text on top */
+    --signal-ink: 18 92% 36%;       /* signal used as text on paper (AA)   */
+    --signal-foreground: 0 0% 6%;
+
+    --grid-line: 0 0% 0% / 0.05;
+    --grid-line-strong: 0 0% 0% / 0.09;
+    --stage-lift: 45 30% 98% / 0.9;
+    --stage-glow: 21 100% 55% / 0;
+    --vignette: 0 0% 0% / 0.06;
+    color-scheme: light;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    /* Dark — keynote stage */
+    --background: 225 22% 5%;
+    --foreground: 220 20% 94%;
+    --surface-1: 224 18% 8%;
+    --surface-2: 224 16% 11%;
+    --surface-3: 224 14% 15%;
+    --card: 224 18% 8%;
+    --card-foreground: 220 20% 94%;
+    --popover: 224 18% 9%;
+    --popover-foreground: 220 20% 94%;
+    --primary: 220 20% 94%;
+    --primary-foreground: 225 22% 6%;
+    --secondary: 224 14% 15%;
+    --secondary-foreground: 220 20% 94%;
+    --muted: 224 14% 13%;
+    --muted-foreground: 220 10% 64%;
+    --accent: 224 14% 15%;
+    --accent-foreground: 220 20% 94%;
+    --border: 222 14% 17%;
+    --input: 222 14% 17%;
+    --ring: 21 100% 60%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --signal: 21 100% 55%;
+    --signal-ink: 21 100% 62%;
+    --signal-foreground: 0 0% 6%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --grid-line: 220 40% 96% / 0.03;
+    --grid-line-strong: 220 40% 96% / 0.06;
+    --stage-lift: 222 40% 40% / 0.16;
+    --stage-glow: 21 100% 55% / 0.05;
+    --vignette: 0 0% 0% / 0.55;
+    color-scheme: dark;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-  }
+  * { @apply border-border; }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: hsl(var(--signal)); color: hsl(var(--signal-foreground)); }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* The stage: radial lift, one faint glow, hairline 48px grid (every 4th line stronger), vignette. */
+  .stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 50% -5%, hsl(var(--stage-lift)), transparent 70%),
+      radial-gradient(40% 40% at 85% 30%, hsl(var(--stage-glow)), transparent 70%),
+      linear-gradient(to right, hsl(var(--grid-line-strong)) 1px, transparent 1px) 0 0 / 192px 192px,
+      linear-gradient(to bottom, hsl(var(--grid-line-strong)) 1px, transparent 1px) 0 0 / 192px 192px,
+      linear-gradient(to right, hsl(var(--grid-line)) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(to bottom, hsl(var(--grid-line)) 1px, transparent 1px) 0 0 / 48px 48px;
+  }
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 90% at 50% 40%, transparent 55%, hsl(var(--vignette)));
+  }
+
+  /* Mono label: small tracked caps. */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground;
+  }
+
+  /* Raised surface: 1px border, 1px inner top highlight. */
+  .surface {
+    background: hsl(var(--surface-1));
+    border: 1px solid hsl(var(--border));
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.04), 0 20px 40px -24px hsl(0 0% 0% / 0.5);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-md text-sm font-medium whitespace-nowrap
+      transition-[transform,background-color,border-color,color] duration-200 ease-back select-none;
+  }
+  .btn:active { transform: translateY(1px) scale(0.98); }
+  .btn-signal { @apply btn bg-signal text-signal-foreground hover:brightness-110; }
+  .btn-ghost { @apply btn border border-border bg-surface-1/60 text-foreground hover:border-foreground/40; }
+  .btn svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+
+  .chip {
+    @apply inline-flex items-center rounded border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground;
+  }
+
+  .link-underline {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size .35s cubic-bezier(.7,0,.2,1);
+  }
+  .link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
 }
 
 @layer utilities {
-  .animate-fade-in {
-    animation: fadeIn 1s ease-out;
+  /* Clip-reveal (Swiss): content rises out of a clip rect; never a fade. */
+  .reveal { clip-path: inset(0 0 100% 0); transform: translateY(0.6em); }
+  .reveal.is-in {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+    transition: clip-path .9s cubic-bezier(.7,0,.2,1), transform .9s cubic-bezier(.7,0,.2,1);
+    transition-delay: var(--d, 0ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { clip-path: none; transform: none; }
   }
 
-  .animate-slide-up {
-    animation: slideUp 0.8s ease-out;
+  /* Wipe-in line (rules drawn along their length). */
+  .rule-draw { transform-origin: left; transform: scaleX(0); }
+  .is-in .rule-draw, .rule-draw.is-in { transform: scaleX(1); transition: transform 1.1s cubic-bezier(.7,0,.2,1) var(--d, 0ms); }
+
+  /* Hero load sequence: lines rise out of their clip; the rest clip-reveals in order. */
+  .hero-line > span { transform: translateY(105%); animation: hero-rise 1s cubic-bezier(.7,0,.2,1) forwards; animation-delay: var(--d, 0ms); }
+  .hero-in { clip-path: inset(0 0 100% 0); animation: hero-clip .9s cubic-bezier(.7,0,.2,1) forwards; animation-delay: var(--d, 0ms); }
+  @keyframes hero-rise { to { transform: none; } }
+  @keyframes hero-clip { to { clip-path: inset(0 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-line > span { transform: none; animation: none; }
+    .hero-in { clip-path: none; animation: none; }
   }
 
-  .animate-scale-in {
-    animation: scaleIn 0.6s ease-out;
-  }
-
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite alternate;
-  }
-
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .animate-gradient {
-    animation: gradient 3s ease infinite;
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(50px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes scaleIn {
-    from {
-      opacity: 0;
-      transform: scale(0.8);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  @keyframes glow {
-    from {
-      box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
-    }
-    to {
-      box-shadow: 0 0 30px rgba(59, 130, 246, 0.8);
-    }
-  }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  @keyframes gradient {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
-  /* Staggered animation delays */
-  .delay-100 { animation-delay: 100ms; }
-  .delay-200 { animation-delay: 200ms; }
-  .delay-300 { animation-delay: 300ms; }
-  .delay-500 { animation-delay: 500ms; }
-  .delay-700 { animation-delay: 700ms; }
-  .delay-1000 { animation-delay: 1000ms; }
-  .delay-1200 { animation-delay: 1200ms; }
-  .delay-1500 { animation-delay: 1500ms; }
-  .delay-2000 { animation-delay: 2000ms; }
-}
-
-/* Particles.js styling */
-.count-particles {
-  background: #000022;
-  position: absolute;
-  top: 48px;
-  left: 0;
-  width: 80px;
-  color: #13E8E9;
-  font-size: 0.8em;
-  text-align: left;
-  text-indent: 4px;
-  line-height: 14px;
-  padding-bottom: 2px;
-  font-family: Helvetica, Arial, sans-serif;
-  font-weight: bold;
-  -webkit-user-select: none;
-  user-select: none;
-  margin-top: 5px;
-  margin-left: 5px;
-  border-radius: 0 0 3px 3px;
-}
-
-.js-count-particles {
-  font-size: 1.1em;
+  .text-balance { text-wrap: balance; }
+  .tabular { font-variant-numeric: tabular-nums; }
 }
