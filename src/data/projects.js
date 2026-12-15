@@ -1,7 +1,7 @@
 // All projects. Titles, descriptions, technologies, categories and links are kept verbatim
 // from the previous site. `tier` decides where a project is presented:
 //   featured → large case study with a blueprint drawer
-//   client   → the "client work" desk
+//   client   → "client work", shown as live website previews
 //   archive  → the systems terminal listing
 //
 // `architecture` drives the blueprint figure. These diagrams are drafted from each project's
@@ -18,7 +18,6 @@ export const projects = [
         category: "Restaurant / Commercial Demo",
         github: "https://github.com/ElmehdiElkabia/maison-saffron",
         demo: "https://maison-saffron.vercel.app/",
-        print: { tone: "#b4532a", sections: ["Menu", "Reserve", "WhatsApp"] },
     },
     {
         slug: "dar-noor-riad",
@@ -30,7 +29,6 @@ export const projects = [
         category: "Hospitality / Commercial Demo",
         github: "https://github.com/ElmehdiElkabia/dar-noor-riad",
         demo: "https://dar-noor-riad.vercel.app/",
-        print: { tone: "#2f6f73", sections: ["Rooms", "Amenities", "Enquire"] },
     },
     {
         slug: "forge",
@@ -42,7 +40,6 @@ export const projects = [
         category: "Fitness / Commercial Demo",
         github: "https://github.com/ElmehdiElkabia/forge-gym-website",
         demo: "https://forge-gym-website-one.vercel.app/",
-        print: { tone: "#1d1d1f", sections: ["Programs", "Plans", "Join"] },
     },
     {
         slug: "trivia-trap",
