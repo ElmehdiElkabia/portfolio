@@ -6,6 +6,7 @@ import { useCvAvailable } from "@/hooks/useCvAvailable";
 import { useInView, useMediaQuery, usePageVisible, useReducedMotion } from "@/hooks/motion";
 import { Scramble } from "@/components/motion/Scramble";
 import { ChipPoster } from "./ChipPoster";
+import { KineticName } from "./KineticName";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 const GlassChip = lazy(() => import("./GlassChip"));
@@ -81,19 +82,12 @@ export default function Hero() {
                         </p>
                     )}
 
-                    <h1 id="hero-title" className="mt-8 font-display font-semibold tracking-[-0.055em] leading-[0.86] text-[clamp(3.6rem,11.5vw,9.5rem)]">
-                        <span className="hero-line block overflow-hidden">
-                            <span className="block" style={{ "--d": "80ms" }}>
-                                {profile.firstName}
-                            </span>
-                        </span>
-                        <span className="hero-line block overflow-hidden">
-                            <span className="block" style={{ "--d": "180ms" }}>
-                                {profile.lastName}
-                                <span className="text-signal">.</span>
-                            </span>
-                        </span>
-                    </h1>
+                    <KineticName
+                        id="hero-title"
+                        first={profile.firstName}
+                        last={profile.lastName}
+                        className="mt-8 font-display font-semibold tracking-[-0.055em] leading-[0.86] text-[clamp(3.6rem,11.5vw,9.5rem)] select-none"
+                    />
 
                     <p className="hero-in mt-8 font-display text-2xl md:text-3xl font-medium tracking-[-0.02em]" style={{ "--d": "320ms" }}>
                         {profile.role}
