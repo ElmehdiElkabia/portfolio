@@ -7,6 +7,7 @@ import { useReducedMotion } from "@/hooks/motion";
 //     under the pointer takes the signal colour
 //  3. idle: every few seconds a soft wave travels through the name, left to right
 // Transforms are written straight to the DOM from one rAF loop, so React never re-renders.
+// The loop stops while the name is offscreen.
 
 const RADIUS = 220; // px of influence around the pointer
 const LIFT = 22; // max lift in px
@@ -20,7 +21,12 @@ function Line({ text, offset, refs, accentTail }) {
                 const idx = offset + i;
                 return (
                     <span key={i} className="kn-slot inline-block" style={{ "--i": idx }}>
-                        <span ref={(el) => (refs.current[idx] = el)} className="kn-letter inline-block will-change-transform">
+                        <span
+                            ref={(el) => {
+                                refs.current[idx] = el;
+                            }}
+                            className="kn-letter inline-block will-change-transform"
+                        >
                             {ch}
                         </span>
                     </span>
@@ -28,7 +34,12 @@ function Line({ text, offset, refs, accentTail }) {
             })}
             {accentTail && (
                 <span className="kn-slot inline-block" style={{ "--i": offset + text.length }}>
-                    <span ref={(el) => (refs.current[offset + text.length] = el)} className="kn-letter inline-block text-signal">
+                    <span
+                        ref={(el) => {
+                            refs.current[offset + text.length] = el;
+                        }}
+                        className="kn-letter inline-block text-signal"
+                    >
                         {accentTail}
                     </span>
                 </span>
@@ -49,38 +60,42 @@ export function KineticName({ first, last, id, className }) {
         const n = letters.length;
         const state = letters.map(() => ({ y: 0, r: 0, vy: 0, vr: 0, hot: false }));
         const pointer = { x: -1e4, y: -1e4, active: false, last: 0 };
-        let centers = [];
+        let centers = []; // page coordinates, so scrolling needs no re-measure
         let raf = 0;
+        let started = false;
+        let onScreen = true;
         let waveStart = performance.now() + 2200; // first wave after the load animation
         const fine = window.matchMedia("(pointer: fine)").matches;
 
         const measure = () => {
             centers = letters.map((el) => {
                 const r = el.parentElement.getBoundingClientRect();
-                return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+                return { x: r.left + window.scrollX + r.width / 2, y: r.top + window.scrollY + r.height / 2 };
             });
         };
         measure();
 
         const onMove = (e) => {
-            pointer.x = e.clientX;
-            pointer.y = e.clientY;
+            pointer.x = e.pageX;
+            pointer.y = e.pageY;
             pointer.active = true;
             pointer.last = performance.now();
         };
         const onLeave = () => (pointer.active = false);
-        const onScroll = () => measure();
 
         if (fine) {
             window.addEventListener("pointermove", onMove, { passive: true });
             document.addEventListener("pointerleave", onLeave);
         }
-        window.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", measure);
         const ro = new ResizeObserver(measure);
         letters.forEach((el) => ro.observe(el.parentElement));
 
         const tick = (now) => {
+            if (!onScreen) {
+                raf = 0;
+                return;
+            }
             raf = requestAnimationFrame(tick);
 
             // Idle wave: runs when the pointer hasn't moved near the name for a while.
@@ -135,19 +150,29 @@ export function KineticName({ first, last, id, className }) {
 
         // Start after the load rise has finished so the two don't fight; then stop clipping
         // the lines so lifted letters can rise above them.
+        const start = () => {
+            if (started && onScreen && !raf) raf = requestAnimationFrame(tick);
+        };
+        const io = new IntersectionObserver(([entry]) => {
+            onScreen = entry.isIntersecting;
+            start();
+        });
+        io.observe(h1Ref.current);
+
         const startId = setTimeout(() => {
             h1Ref.current?.classList.add("kn-ready");
             measure();
-            raf = requestAnimationFrame(tick);
+            started = true;
+            start();
         }, 60 + total * 38 + 1000);
 
         return () => {
             clearTimeout(startId);
             cancelAnimationFrame(raf);
             ro.disconnect();
+            io.disconnect();
             window.removeEventListener("pointermove", onMove);
             document.removeEventListener("pointerleave", onLeave);
-            window.removeEventListener("scroll", onScroll);
             window.removeEventListener("resize", measure);
             letters.forEach((el) => {
                 el.style.transform = "";

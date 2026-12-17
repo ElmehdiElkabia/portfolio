@@ -1,10 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { ArrowDownRight, Download, Mail } from "lucide-react";
 import { profile, pfe, CV_PATH } from "@/data/profile";
-import { stats } from "@/data/projects";
 import { useCvAvailable } from "@/hooks/useCvAvailable";
 import { useInView, useMediaQuery, usePageVisible, useReducedMotion } from "@/hooks/motion";
-import { Scramble } from "@/components/motion/Scramble";
 import { ChipPoster } from "./ChipPoster";
 import { KineticName } from "./KineticName";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -42,7 +40,7 @@ function ChipStage() {
     return (
         <figure
             ref={ref}
-            className="relative aspect-square w-full overflow-hidden rounded-xl border border-border bg-[#05060a] shadow-[0_40px_80px_-40px_rgba(0,0,0,.6)]"
+            className="relative aspect-square w-full overflow-hidden rounded-xl border border-border bg-[#05060a]"
         >
             <ChipPoster />
             {live && (
@@ -52,17 +50,24 @@ function ChipStage() {
                     </Suspense>
                 </ErrorBoundary>
             )}
-            <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-4 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
-                <span>Fig. 00 — signal chip</span>
-                <span aria-hidden="true">{live ? "drag to orbit" : "static render"}</span>
-            </figcaption>
+            {live && (
+                <figcaption className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+                    Drag to orbit
+                </figcaption>
+            )}
         </figure>
     );
 }
 
+// Short, verifiable facts a recruiter scans first.
+const FACTS = [
+    ["Now", "1337 Coding School"],
+    ["Diploma", "OFPPT full-stack, 2024"],
+    ["Internship", "OCP Benguerir, 2024"],
+];
+
 export default function Hero() {
     const cv = useCvAvailable();
-    const years = new Date().getFullYear() - profile.codingSince;
     const pfeDetail = [pfe.start, pfe.duration].filter(Boolean).join(" · ");
 
     return (
@@ -70,11 +75,8 @@ export default function Hero() {
             <div className="container grid grid-cols-12 gap-x-6 gap-y-14 items-center">
                 <div className="col-span-12 lg:col-span-7">
                     {pfe.available && (
-                        <p className="hero-in inline-flex items-center gap-3 rounded-full border border-border bg-surface-1/70 py-1.5 pl-2 pr-4 text-sm backdrop-blur">
-                            <span className="relative flex h-5 items-center gap-2 rounded-full bg-signal px-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-signal-foreground">
-                                <span className="h-1.5 w-1.5 rounded-full bg-signal-foreground" aria-hidden="true" />
-                                Open
-                            </span>
+                        <p className="hero-in flex items-center gap-3 text-sm">
+                            <span className="h-2 w-2 bg-signal" aria-hidden="true" />
                             <span>
                                 Available for a <strong className="font-semibold">PFE internship</strong>
                                 {pfeDetail && <span className="text-muted-foreground"> · {pfeDetail}</span>}
@@ -98,29 +100,23 @@ export default function Hero() {
 
                     <div className="hero-in mt-10 flex flex-wrap gap-3" style={{ "--d": "480ms" }}>
                         <a href="#work" className="btn-signal">
-                            View my work <ArrowDownRight />
+                            See projects <ArrowDownRight />
                         </a>
                         {cv && (
                             <a href={CV_PATH} download className="btn-ghost">
                                 <Download /> Download CV
                             </a>
                         )}
-                        <a href="#contact" className="btn-ghost">
-                            <Mail /> Get in touch
+                        <a href={`mailto:${profile.email}`} className="btn-ghost">
+                            <Mail /> Email me
                         </a>
                     </div>
 
-                    <dl className="hero-in mt-14 grid max-w-lg grid-cols-3 border-t border-border pt-6" style={{ "--d": "560ms" }}>
-                        {[
-                            [stats.projects, "projects"],
-                            [stats.liveDemos, "live demos"],
-                            [`${years}+`, "years coding"],
-                        ].map(([v, l]) => (
-                            <div key={l} className="flex flex-col">
-                                <dt className="label order-2 mt-1">{l}</dt>
-                                <dd className="font-display text-4xl md:text-5xl font-semibold tracking-[-0.04em] order-1">
-                                    <Scramble value={v} />
-                                </dd>
+                    <dl className="hero-in mt-14 grid max-w-xl grid-cols-1 sm:grid-cols-3 gap-y-4 gap-x-6 border-t border-border pt-6" style={{ "--d": "560ms" }}>
+                        {FACTS.map(([k, v]) => (
+                            <div key={k}>
+                                <dt className="label">{k}</dt>
+                                <dd className="mt-1.5 text-sm font-medium">{v}</dd>
                             </div>
                         ))}
                     </dl>
@@ -128,10 +124,6 @@ export default function Hero() {
 
                 <div className="col-span-12 lg:col-span-5 hero-in" style={{ "--d": "250ms" }}>
                     <ChipStage />
-                    <p className="mt-4 label flex justify-between">
-                        <span>{profile.school}</span>
-                        <span>C · C++ · Web · DevOps</span>
-                    </p>
                 </div>
             </div>
         </section>

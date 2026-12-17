@@ -10,25 +10,15 @@ export default function Stack() {
         <Section
             id="stack"
             index="02"
-            kicker="Skills & technologies"
-            title="One board, every layer of the stack."
-            intro="A practical toolkit built through full-stack development, systems programming, networking, DevOps, and software engineering projects. Select a skill to send current to the projects that use it."
+            kicker="Stack"
+            title="Skills and tools"
+            intro="Grouped by layer. Select a skill to light up the projects on this page that use it."
         >
             <Reveal>{wide ? <CircuitBoard /> : <CircuitList />}</Reveal>
 
-            {/* Currently learning: a footprint not yet populated. */}
-            <Reveal className="mt-10 grid grid-cols-12 gap-6">
-                <div className="col-span-12 md:col-span-3 label pt-1">U7 — DNP · currently learning</div>
-                <div className="col-span-12 md:col-span-9 rounded-xl border border-dashed border-foreground/30 p-6">
-                    <p className="text-muted-foreground leading-relaxed">{currentlyLearning.text}</p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                        {currentlyLearning.topics.map((t) => (
-                            <span key={t} className="chip border-dashed">
-                                {t}
-                            </span>
-                        ))}
-                    </div>
-                </div>
+            <Reveal className="mt-10 grid grid-cols-12 gap-x-6 gap-y-3 items-baseline">
+                <p className="col-span-12 md:col-span-3 label">Currently learning</p>
+                <p className="col-span-12 md:col-span-9 text-muted-foreground leading-relaxed">{currentlyLearning.text}</p>
             </Reveal>
         </Section>
     );

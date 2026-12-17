@@ -2,72 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
-  Design tokens. Two themes, one grid, one signal colour.
-  - Dark (default): "keynote stage" — near-black, cool neutrals, hairline grid.
-  - Light: "Swiss paper" — warm paper, black ink, same signal colour.
-  Colours are HSL channels so Tailwind can add alpha (hsl(var(--x) / .5)).
-*/
+/* Two themes, one signal colour. Colours are HSL channels so Tailwind can add alpha. */
 @layer base {
   :root {
-    /* Light — Swiss paper */
+    /* Light: paper and ink */
     --background: 45 22% 93%;
     --foreground: 0 0% 8%;
     --surface-1: 45 20% 96%;
     --surface-2: 0 0% 100%;
-    --surface-3: 45 14% 88%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 8%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 8%;
-    --primary: 0 0% 8%;
-    --primary-foreground: 45 22% 96%;
-    --secondary: 45 14% 88%;
-    --secondary-foreground: 0 0% 8%;
-    --muted: 45 14% 88%;
     --muted-foreground: 0 0% 30%;
     --accent: 45 14% 86%;
-    --accent-foreground: 0 0% 8%;
-    --destructive: 0 75% 45%;
-    --destructive-foreground: 0 0% 100%;
     --border: 40 8% 76%;
-    --input: 40 8% 76%;
     --ring: 18 92% 38%;
-    --radius: 0.5rem;
 
-    --signal: 21 100% 55%;          /* #FF6A1A — fills, with ink text on top */
-    --signal-ink: 18 92% 36%;       /* signal used as text on paper (AA)   */
+    --signal: 21 100% 55%;          /* #FF6A1A, used for fills */
+    --signal-ink: 18 92% 36%;       /* signal as text on paper (AA) */
     --signal-foreground: 0 0% 6%;
 
     --grid-line: 0 0% 0% / 0.05;
     --grid-line-strong: 0 0% 0% / 0.09;
     --stage-lift: 45 30% 98% / 0.9;
-    --stage-glow: 21 100% 55% / 0;
     --vignette: 0 0% 0% / 0.06;
     color-scheme: light;
   }
 
   .dark {
-    /* Dark — keynote stage */
+    /* Dark: near-black stage */
     --background: 225 22% 5%;
     --foreground: 220 20% 94%;
     --surface-1: 224 18% 8%;
     --surface-2: 224 16% 11%;
-    --surface-3: 224 14% 15%;
-    --card: 224 18% 8%;
-    --card-foreground: 220 20% 94%;
-    --popover: 224 18% 9%;
-    --popover-foreground: 220 20% 94%;
-    --primary: 220 20% 94%;
-    --primary-foreground: 225 22% 6%;
-    --secondary: 224 14% 15%;
-    --secondary-foreground: 220 20% 94%;
-    --muted: 224 14% 13%;
     --muted-foreground: 220 10% 64%;
     --accent: 224 14% 15%;
-    --accent-foreground: 220 20% 94%;
     --border: 222 14% 17%;
-    --input: 222 14% 17%;
     --ring: 21 100% 60%;
 
     --signal: 21 100% 55%;
@@ -77,7 +44,6 @@
     --grid-line: 220 40% 96% / 0.03;
     --grid-line-strong: 220 40% 96% / 0.06;
     --stage-lift: 222 40% 40% / 0.16;
-    --stage-glow: 21 100% 55% / 0.05;
     --vignette: 0 0% 0% / 0.55;
     color-scheme: dark;
   }
@@ -117,7 +83,7 @@
 }
 
 @layer components {
-  /* The stage: radial lift, one faint glow, hairline 48px grid (every 4th line stronger), vignette. */
+  /* Page backdrop: soft top light, hairline 48px grid (every 4th line stronger), vignette. */
   .stage {
     position: fixed;
     inset: 0;
@@ -125,7 +91,6 @@
     pointer-events: none;
     background:
       radial-gradient(60% 45% at 50% -5%, hsl(var(--stage-lift)), transparent 70%),
-      radial-gradient(40% 40% at 85% 30%, hsl(var(--stage-glow)), transparent 70%),
       linear-gradient(to right, hsl(var(--grid-line-strong)) 1px, transparent 1px) 0 0 / 192px 192px,
       linear-gradient(to bottom, hsl(var(--grid-line-strong)) 1px, transparent 1px) 0 0 / 192px 192px,
       linear-gradient(to right, hsl(var(--grid-line)) 1px, transparent 1px) 0 0 / 48px 48px,
@@ -143,11 +108,9 @@
     @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground;
   }
 
-  /* Raised surface: 1px border, 1px inner top highlight. */
   .surface {
     background: hsl(var(--surface-1));
     border: 1px solid hsl(var(--border));
-    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.04), 0 20px 40px -24px hsl(0 0% 0% / 0.5);
   }
 
   .btn {

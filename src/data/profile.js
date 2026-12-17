@@ -1,41 +1,33 @@
-// Single source of truth for personal details and links.
-
 export const profile = {
     name: "Elmehdi Elkabia",
     firstName: "Elmehdi",
     lastName: "Elkabia",
-    role: "Software Engineer | Full-Stack Developer",
-    headline: "Software engineer — from systems to full-stack.",
+    role: "Software Engineer · Full-Stack Developer",
     tagline:
-        "Building scalable web applications and reliable software systems with modern full-stack technologies, " +
-        "C/C++, networking, and DevOps. Passionate about solving complex problems and turning ideas into real products.",
+        "I build full-stack web apps with React, Next.js and Laravel, and I study systems programming at 1337: " +
+        "C, C++, sockets, processes and Docker.",
     about:
-        "Software Engineer and Full-Stack Developer with a strong foundation in systems programming, " +
-        "networking, and modern web development. I enjoy building reliable, scalable applications and " +
-        "solving complex technical problems from low-level systems to full-stack products.",
+        "I started in web development at OFPPT, where I earned a full-stack diploma and interned at OCP Benguerir. " +
+        "At 1337 I moved down the stack, writing a shell, an IRC server and container infrastructure in C, C++ and Docker. " +
+        "I'm looking for a PFE internship where I can work on both the product and the systems underneath it.",
     school: "1337 Coding School",
     email: "elmehdielkabia@gmail.com",
     github: "https://github.com/ElmehdiElkabia",
     linkedin: "https://www.linkedin.com/in/el-mehdi-elkabia/",
-    codingSince: 2022,
 };
 
-// PFE internship status. Fill these in; null values are simply not shown.
+// PFE availability. Fill in start and duration when known; null values are hidden.
 export const pfe = {
     available: true,
-    start: null, // TODO: e.g. "February 2027"
-    duration: null, // TODO: e.g. "4–6 months"
+    start: null,
+    duration: null,
 };
 
-// The CV button appears only when this file exists in /public.
+// Download buttons appear only when public/cv.pdf exists.
 export const CV_PATH = `${import.meta.env.BASE_URL}cv.pdf`;
 
-export const lookingFor = {
-    opportunities: [
-        "PFE (end-of-studies) internship",
-        "Full-stack development roles",
-        "React/Laravel projects",
-        "Collaborative team environments",
-    ],
-    collaborations: ["Open source contributions", "Freelance projects", "Learning partnerships"],
-};
+export const lookingFor = [
+    "PFE (end-of-studies) internship",
+    "Software engineering or full-stack role",
+    "React, Next.js or Laravel teams",
+];

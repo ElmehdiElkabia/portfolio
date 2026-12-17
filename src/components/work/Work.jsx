@@ -6,7 +6,7 @@ import { featured, findProject } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { FeaturedProject } from "./FeaturedProject";
 import { BlueprintDrawer } from "./BlueprintDrawer";
-import { ClientDesk } from "./ClientDesk";
+import { ConceptSites } from "./ConceptSites";
 import { SystemsArchive } from "./SystemsArchive";
 
 // Case studies are deep-linkable: #work/<slug> opens the sheet; Back closes it.
@@ -77,9 +77,9 @@ export default function Work() {
         <Section
             id="work"
             index="01"
-            kicker="Selected work"
-            title="Things I've built — from syscalls to shipped products."
-            intro="A selection of my work across commercial website concepts, full-stack applications, systems programming, networking, and infrastructure."
+            kicker="Work"
+            title="Selected projects"
+            intro="Full-stack apps, networking, infrastructure and systems code. Each case study opens an architecture diagram drawn from the project's source."
         >
             <div>
                 {featured.map((p, i) => (
@@ -87,16 +87,16 @@ export default function Work() {
                 ))}
             </div>
 
-            <SubHead n="01.2 — Client work" title="Commercial website concepts" note="Responsive website concepts for hospitality and fitness brands, each with a live demo." />
-            <ClientDesk />
+            <SubHead n="01.2" title="Website concepts" note="Self-initiated sites for local businesses, each deployed as a live demo. These are concepts, not commissioned client work." />
+            <ConceptSites />
 
-            <SubHead n="01.3 — Systems archive" title="Low-level C at 1337" note="Processes, pipes, threads, memory and algorithms. Select a row to expand it." />
+            <SubHead n="01.3" title="C projects at 1337" note="Processes, pipes, threads, memory and algorithms. Select a row to expand it." />
             <SystemsArchive />
 
             <Reveal className="mt-20 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-border pt-10">
-                <p className="text-muted-foreground">Want to see more of my work?</p>
+                <p className="text-muted-foreground">Everything else is on GitHub.</p>
                 <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                    <Github /> View all projects on GitHub
+                    <Github /> github.com/ElmehdiElkabia
                 </a>
             </Reveal>
 

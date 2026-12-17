@@ -3,10 +3,8 @@ import { projects, featured, findProject } from "@/data/projects";
 import { skillCategories } from "@/data/skills";
 import { profile, pfe, CV_PATH } from "@/data/profile";
 
-// CRT terminal overlay. Everything it prints is also on the page; it's a second way in.
+// Terminal overlay: a keyboard route to the same content as the page.
 const PS1 = "guest@elkabia:~$";
-
-const short = (t) => t.split(" — ")[0];
 
 function run(input, { setTheme, close, cvOk }) {
     const [cmd, ...args] = input.trim().split(/\s+/);
@@ -28,10 +26,12 @@ function run(input, { setTheme, close, cvOk }) {
                 "  exit            close the terminal",
             ];
         case "whoami":
-            return [`${profile.name} — ${profile.role}`, profile.tagline, pfe.available ? "status: available for a PFE internship" : ""];
+            return [`${profile.name}: ${profile.role}`, profile.tagline, ...(pfe.available ? ["status: available for a PFE internship"] : [])];
         case "projects":
         case "ls":
-            return projects.map((p) => `${p.tier === "featured" ? "*" : " "} ${p.slug.padEnd(16)} ${p.category}`).concat(["", "* = case study. try: open eventflow"]);
+            return projects
+                .map((p) => `${p.tier === "featured" ? "*" : " "} ${p.slug.padEnd(16)} ${p.category}${p.tier === "concept" ? " (concept)" : ""}`)
+                .concat(["", "* = case study. try: open eventflow"]);
         case "open": {
             const p = findProject(arg) || projects.find((x) => x.title.toLowerCase().startsWith(arg));
             if (!arg || !p) return [`open: ${arg || "<name>"}: no such project. try: projects`];
@@ -41,7 +41,7 @@ function run(input, { setTheme, close, cvOk }) {
                 return [`opening ${p.title}…`];
             }
             window.open(p.demo || p.github, "_blank", "noopener,noreferrer");
-            return [`opening ${short(p.title)} in a new tab…`];
+            return [`opening ${p.title} in a new tab…`];
         }
         case "skills":
             return skillCategories.map((c) => `${c.id} ${c.title.padEnd(24)} ${c.skills.join(", ")}`);
@@ -49,7 +49,7 @@ function run(input, { setTheme, close, cvOk }) {
         case "email":
             return [`email     ${profile.email}`, `github    ${profile.github}`, `linkedin  ${profile.linkedin}`];
         case "cv":
-            if (!cvOk) return ["cv: not published yet — email me and I'll send it."];
+            if (!cvOk) return [`cv: not online yet. ask for it at ${profile.email}`];
             window.open(CV_PATH, "_blank", "noopener");
             return ["downloading cv.pdf…"];
         case "theme":
@@ -58,10 +58,6 @@ function run(input, { setTheme, close, cvOk }) {
                 return [`theme set to ${arg}`];
             }
             return ["usage: theme <dark|light>"];
-        case "sudo":
-            return arg === "hire-me" || arg === "hire me"
-                ? ["[sudo] permission granted.", `→ ${profile.email}`, "PFE internship: open. Let's talk."]
-                : ["sudo: nice try."];
         case "exit":
         case "quit":
             close();
@@ -76,7 +72,6 @@ export default function Terminal({ open, onClose, setTheme, cvOk }) {
     const inputRef = useRef(null);
     const endRef = useRef(null);
     const [lines, setLines] = useState(() => [
-        "ELKABIA-OS v1.0 — tty0",
         "type 'help' for commands, 'exit' or Esc to close.",
         "",
     ]);
@@ -136,7 +131,7 @@ export default function Terminal({ open, onClose, setTheme, cvOk }) {
             <div className="crt h-full rounded-2xl p-[3px]">
                 <div className="crt-glass h-full rounded-[14px] flex flex-col font-crt text-[20px] leading-[1.2]" onClick={() => inputRef.current?.focus()}>
                     <div className="flex items-center justify-between px-5 py-2 border-b border-[#ffb000]/20 crt-text text-[16px] opacity-80">
-                        <span>tty0 — {profile.name.toLowerCase()}</span>
+                        <span>{profile.name.toLowerCase()}</span>
                         <button type="button" onClick={onClose} className="px-2 hover:bg-[#ffb000] hover:text-[#1a0d00]" aria-label="Close terminal">
                             [x]
                         </button>

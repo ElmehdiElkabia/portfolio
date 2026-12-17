@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { VERT, FRAG } from "./chip-shader";
 
-const ACCENT = [1.0, 0.416, 0.102]; // #FF6A1A in linear-ish space for emission
+const ACCENT = [1.0, 0.416, 0.102]; // #FF6A1A
 
 function compile(gl, type, src) {
     const s = gl.createShader(type);
@@ -20,7 +20,13 @@ function compile(gl, type, src) {
 export default function GlassChip({ onError, active = true }) {
     const canvasRef = useRef(null);
     const activeRef = useRef(active);
-    activeRef.current = active;
+    const startRef = useRef(null);
+
+    // Pause the render loop while the chip is offscreen or the tab is hidden.
+    useEffect(() => {
+        activeRef.current = active;
+        if (active) startRef.current?.();
+    }, [active]);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -90,16 +96,17 @@ export default function GlassChip({ onError, active = true }) {
         window.addEventListener("pointermove", onMove, { passive: true });
         canvas.addEventListener("pointerdown", onDown);
         window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
 
         const t0 = performance.now();
         let raf = 0;
         let last = t0;
         const frame = (now) => {
-            raf = requestAnimationFrame(frame);
             if (!activeRef.current) {
-                last = now;
+                raf = 0;
                 return;
             }
+            raf = requestAnimationFrame(frame);
             const dt = Math.min(0.05, (now - last) / 1000);
             last = now;
             const t = (now - t0) / 1000;
@@ -123,13 +130,20 @@ export default function GlassChip({ onError, active = true }) {
             gl.uniform1f(U.u_explode, explode);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
         };
-        raf = requestAnimationFrame(frame);
+        startRef.current = () => {
+            if (raf) return;
+            last = performance.now();
+            raf = requestAnimationFrame(frame);
+        };
+        startRef.current();
 
         return () => {
+            startRef.current = null;
             cancelAnimationFrame(raf);
             ro.disconnect();
             window.removeEventListener("pointermove", onMove);
             window.removeEventListener("pointerup", onUp);
+            window.removeEventListener("pointercancel", onUp);
             canvas.removeEventListener("pointerdown", onDown);
             gl.deleteBuffer(buf);
             gl.deleteProgram(prog);

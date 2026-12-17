@@ -1,20 +1,38 @@
 import { ArrowUp } from "lucide-react";
 import { profile } from "@/data/profile";
 
+const LINKS = [
+    ["GitHub", profile.github],
+    ["LinkedIn", profile.linkedin],
+    ["Email", `mailto:${profile.email}`],
+];
+
 export default function Footer() {
     return (
         <footer className="relative border-t border-border">
-            <div className="container py-10 grid grid-cols-12 gap-6 items-end">
-                <p className="col-span-12 md:col-span-6 text-sm text-muted-foreground">
-                    © {new Date().getFullYear()} <span className="text-foreground font-medium">{profile.name}</span>. All rights reserved.
+            <div className="container py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm text-muted-foreground">
+                <p>
+                    © {new Date().getFullYear()} <span className="text-foreground font-medium">{profile.name}</span>
                 </p>
-                <div className="col-span-12 md:col-span-6 flex flex-wrap items-center md:justify-end gap-x-8 gap-y-3">
-                    <span className="label">Built with React &amp; Tailwind CSS</span>
-                    <a href="#top" className="group inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-                        <ArrowUp className="h-4 w-4 transition-transform duration-300 ease-back group-hover:-translate-y-0.5" />
-                        Back to top
-                    </a>
-                </div>
+                <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                    {LINKS.map(([label, href]) => (
+                        <li key={label}>
+                            <a
+                                href={href}
+                                {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                                className="hover:text-foreground link-underline"
+                            >
+                                {label}
+                            </a>
+                        </li>
+                    ))}
+                    <li>
+                        <a href="#top" className="group inline-flex items-center gap-2 hover:text-foreground">
+                            <ArrowUp className="h-4 w-4 transition-transform duration-300 ease-back group-hover:-translate-y-0.5" aria-hidden="true" />
+                            Back to top
+                        </a>
+                    </li>
+                </ul>
             </div>
         </footer>
     );

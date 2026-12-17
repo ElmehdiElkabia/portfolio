@@ -3,8 +3,8 @@ import { ExternalLink, Github, X } from "lucide-react";
 import { featured } from "@/data/projects";
 import { BlueprintFigure } from "./BlueprintFigure";
 
-// Case-study sheet on cyanotype paper, opened as a modal <dialog> (focus trapping, Esc and
-// inert background come from the platform). One red stamp, only for shipped projects.
+// Case-study sheet on blueprint paper, opened as a modal <dialog> (focus trapping, Esc and
+// inert background come from the platform). Projects with a live demo get a "Shipped" stamp.
 export function BlueprintDrawer({ project, onClose }) {
     const ref = useRef(null);
     const [drawn, setDrawn] = useState(false);
@@ -27,6 +27,7 @@ export function BlueprintDrawer({ project, onClose }) {
 
     const sheetNo = featured.findIndex((p) => p.slug === project.slug) + 1;
     const live = Boolean(project.demo);
+    const notes = [project.role, ...(project.highlights ?? [])].filter(Boolean);
 
     return (
         <dialog
@@ -38,7 +39,6 @@ export function BlueprintDrawer({ project, onClose }) {
         >
             <article className="bp-paper relative min-h-full overflow-hidden font-hand">
                 <div className="relative z-10 flex flex-col min-h-[100dvh] p-5 md:p-10">
-                    {/* Header row */}
                     <header className="flex items-start justify-between gap-6 border-b border-[#e7f0f9]/40 pb-5">
                         <div>
                             <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-75">
@@ -58,7 +58,6 @@ export function BlueprintDrawer({ project, onClose }) {
                         </button>
                     </header>
 
-                    {/* Figure */}
                     <section className="relative mt-6" aria-label="Architecture figure">
                         <p className="text-xl">
                             FIG. 1 — <span className="opacity-90">{project.architecture.fig}</span>
@@ -75,7 +74,6 @@ export function BlueprintDrawer({ project, onClose }) {
                         )}
                     </section>
 
-                    {/* Notes + title block */}
                     <div className="mt-auto pt-8 grid grid-cols-1 md:grid-cols-12 gap-6">
                         <section className="md:col-span-7 border border-[#e7f0f9]/50 p-5" aria-labelledby="bp-notes">
                             <h3 id="bp-notes" className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-80">
@@ -86,7 +84,7 @@ export function BlueprintDrawer({ project, onClose }) {
                                     <span className="opacity-60 mr-2">1.</span>
                                     {project.description}
                                 </li>
-                                {project.highlights?.map((h, i) => (
+                                {notes.map((h, i) => (
                                     <li key={h}>
                                         <span className="opacity-60 mr-2">{i + 2}.</span>
                                         {h}
@@ -100,8 +98,9 @@ export function BlueprintDrawer({ project, onClose }) {
                                 {[
                                     ["Project", project.title],
                                     ["Category", project.category],
+                                    ...(project.team ? [["Team", project.team]] : []),
                                     ["Stack", project.technologies.join(" · ")],
-                                    ["Status", live ? "LIVE" : "SOURCE"],
+                                    ["Status", live ? "Live demo" : "Source only"],
                                 ].map(([k, v]) => (
                                     <div key={k} className="contents">
                                         <dt className="border-b border-r border-[#e7f0f9]/40 px-3 py-2 uppercase tracking-[0.15em] opacity-70">{k}</dt>

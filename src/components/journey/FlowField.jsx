@@ -7,7 +7,7 @@ import { useTheme } from "@/theme/theme-context";
 // w = U(z + R²/z), superposed per obstacle), never drawn by hand. Two layers of ink: fine
 // streamlines (static, cached) and short tapered strokes running at local speed.
 
-function makeField(W, H, obstacles) {
+function makeField(obstacles) {
     const U = 1;
     return (x, y) => {
         let u = U;
@@ -80,8 +80,15 @@ export function FlowField({ milestones, className }) {
     const visible = usePageVisible();
     const [wrapRef, inView] = useInView({ once: false, rootMargin: "100px" });
     const { theme } = useTheme();
-    const runRef = useRef(false);
-    runRef.current = inView && visible && !reduced;
+    const run = inView && visible && !reduced;
+    const runRef = useRef(run);
+    const startRef = useRef(null);
+
+    // The loop stops itself when it shouldn't run; this restarts it.
+    useEffect(() => {
+        runRef.current = run;
+        if (run) startRef.current?.();
+    }, [run]);
 
     useEffect(() => {
         const canvas = canvasRef.current;
@@ -103,7 +110,7 @@ export function FlowField({ milestones, className }) {
             canvas.height = Math.round(H * dpr);
             const R = Math.max(18, Math.min(W * 0.045, H * 0.16));
             obstacles = milestones.map((m, i) => ({ x: m.at * W, y: H * (i % 2 ? 0.56 : 0.44), r: R }));
-            const field = makeField(W, H, obstacles);
+            const field = makeField(obstacles);
             const spacing = W < 640 ? 18 : 22;
             lines = traceLines(W, H, field, spacing);
 
@@ -179,15 +186,22 @@ export function FlowField({ milestones, className }) {
         let clock = 6;
         let last = performance.now();
         const loop = (now) => {
+            if (!runRef.current) {
+                raf = 0;
+                return;
+            }
             raf = requestAnimationFrame(loop);
-            const dt = Math.min(0.05, (now - last) / 1000);
+            clock += Math.min(0.05, (now - last) / 1000);
             last = now;
-            if (!runRef.current) return;
-            clock += dt;
             draw(clock);
         };
         draw(clock);
-        raf = requestAnimationFrame(loop);
+        startRef.current = () => {
+            if (raf) return;
+            last = performance.now();
+            raf = requestAnimationFrame(loop);
+        };
+        startRef.current();
 
         const ro = new ResizeObserver(() => {
             build();
@@ -195,6 +209,7 @@ export function FlowField({ milestones, className }) {
         });
         ro.observe(canvas);
         return () => {
+            startRef.current = null;
             cancelAnimationFrame(raf);
             ro.disconnect();
         };

@@ -6,10 +6,10 @@ import { FlowField } from "./FlowField";
 
 export default function Journey() {
     return (
-        <Section id="journey" index="03" kicker="About · education · experience" title="A path that bends around every milestone." intro={profile.about}>
+        <Section id="journey" index="03" kicker="About" title="Education and experience" intro={profile.about}>
             <div className="relative">
                 <FlowField milestones={journey} className="relative h-[220px] md:h-[340px] -mx-5 md:mx-0 md:rounded-xl md:border md:border-border overflow-hidden" />
-                {/* milestone pins (decorative; content is in the cards below) */}
+                {/* milestone pins; the content is in the cards below */}
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden md:block">
                     {journey.map((m, i) => (
                         <div key={m.id} className="absolute -translate-x-1/2" style={{ left: `${m.at * 100}%`, top: i % 2 ? "56%" : "44%" }}>
@@ -17,12 +17,9 @@ export default function Journey() {
                         </div>
                     ))}
                 </div>
-                <p className="label absolute left-3 top-3 hidden md:block" aria-hidden="true">
-                    t →
-                </p>
             </div>
 
-            <ol className="mt-0 grid grid-cols-1 md:grid-cols-4 md:gap-6">
+            <ol className="mt-0 grid grid-cols-1 md:grid-cols-3 md:gap-6">
                 {journey.map((m, i) => (
                     <li key={m.id} className="relative pt-8 md:pt-10">
                         {/* leader from the pin */}

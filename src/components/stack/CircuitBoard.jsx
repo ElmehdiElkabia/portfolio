@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { projects } from "@/data/projects";
+import { projects, findProject } from "@/data/projects";
 import { skillCategories, projectsForSkill, projectsForCategory } from "@/data/skills";
 import { useInView, useReducedMotion } from "@/hooks/motion";
 import { cn } from "@/lib/utils";
@@ -21,14 +21,13 @@ const PAL = {
 
 const W = 1200;
 const CHIP_W = 172;
-const CHIP_GAP = (W - 48 * 2 - CHIP_W * 6) / 5;
+const CHIPS = skillCategories.length;
+const CHIP_GAP = (W - 48 * 2 - CHIP_W * CHIPS) / (CHIPS - 1);
 const CHIP_Y = 56;
 const PIN_H = 21;
 const CH_Y0 = 392; // first routing channel
 const CH_STEP = 15;
 const PAD_ROW = [560, 640];
-
-const short = (t) => t.split(" — ")[0];
 
 function useLayout() {
     return useMemo(() => {
@@ -41,7 +40,7 @@ function useLayout() {
         const span = W - 120;
         const pads = used.map((p, j) => ({
             slug: p.slug,
-            label: short(p.title),
+            label: p.title,
             x: 60 + (j + 0.5) * (span / used.length),
             y: PAD_ROW[j % 2],
         }));
@@ -54,7 +53,7 @@ function useLayout() {
                 const sx = c.x + 16 + (n === 1 ? (c.w - 32) / 2 : (k * (c.w - 32)) / (n - 1));
                 const sy = c.y + c.h;
                 const cy = CH_Y0 + c.i * CH_STEP;
-                const px = pad.x + (c.i - 2.5) * 3;
+                const px = pad.x + (c.i - (CHIPS - 1) / 2) * 3;
                 traces.push({
                     id: `${c.id}-${slug}`,
                     cat: c.id,
@@ -106,7 +105,7 @@ export function CircuitBoard() {
     };
 
     const announce = sel?.skill
-        ? `${sel.skill}: ${litProjects.size ? [...litProjects].map((s) => short(projects.find((p) => p.slug === s).title)).join(", ") : "no listed project yet"}`
+        ? `${sel.skill}: ${litProjects.size ? [...litProjects].map((s) => findProject(s).title).join(", ") : "no listed project yet"}`
         : "";
 
     return (
@@ -140,13 +139,8 @@ export function CircuitBoard() {
                         [26, H - 26],
                         [W - 26, H - 26],
                     ].map(([x, y], i) => (
-                        <g key={i}>
-                            <circle cx={x} cy={y} r="9" fill={PAL.laminate} stroke={PAL.gold} strokeWidth="2.5" />
-                        </g>
+                        <circle key={i} cx={x} cy={y} r="9" fill={PAL.laminate} stroke={PAL.gold} strokeWidth="2.5" />
                     ))}
-                    <text x={W - 48} y={H - 22} textAnchor="end" fill={PAL.silk} fontSize="11" fontFamily="JetBrains Mono" letterSpacing="2" opacity=".75">
-                        EE-STACK · REV {new Date().getFullYear()}
-                    </text>
 
                     {/* traces: idle copper (clearance channel + copper) */}
                     {traces.map((t) => (
@@ -293,7 +287,7 @@ export function CircuitList() {
                     </div>
                     {sel && c.skills.includes(sel) && (
                         <p className="mt-3 font-mono text-[11px] text-[#ff9a3c]" aria-live="polite">
-                            → {projectsForSkill(sel).map((slug) => short(projects.find((p) => p.slug === slug).title)).join(", ") || "no listed project yet"}
+                            → {projectsForSkill(sel).map((slug) => findProject(slug).title).join(", ") || "no listed project yet"}
                         </p>
                     )}
                 </div>
